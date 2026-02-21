@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kake Di Haveli | Authentic Flavors</title>
+    <!-- Google Fonts for Aesthetic Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --primary: #D32F2F; /* Vibrant Red */
+            --secondary: #FFB74D; /* Warm Orange/Gold */
+            --dark: #212121;
+            --light: #FFF8E1;
+            --overlay: rgba(0, 0, 0, 0.6);
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Poppins', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--light);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            background-color: rgba(255, 255, 255, 0.95);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            padding: 5px 15px;
+            border-radius: 5px;
+            animation: pulse 3s infinite;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .btn-order {
+            background-color: var(--primary);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: transform 0.3s, background 0.3s;
+        }
+
+        .btn-order:hover {
+            background-color: #b71c1c;
+            transform: translateY(-2px);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(var(--overlay), var(--overlay)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-family: var(--font-heading);
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            animation: fadeInUp 1s ease-out 0.3s forwards;
+            opacity: 0;
+        }
+
+        .hero-btn {
+            padding: 1rem 2.5rem;
+            background-color: var(--secondary);
+            color: var(--dark);
+            font-weight: 700;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            transition: 0.3s;
+            animation: fadeInUp 1s ease-out 0.6s forwards;
+            opacity: 0;
+        }
+
+        .hero-btn:hover {
+            background-color: #ffa726;
+            transform: scale(1.05);
+        }
+
+        /* --- ABOUT & ADDRESS --- */
+        .about-section {
+            padding: 5rem 10%;
+            text-align: center;
+            background: white;
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .address-box {
+            background-color: #fff3e0;
+            border-left: 5px solid var(--secondary);
+            padding: 2rem;
+            margin: 2rem auto;
+            max-width: 600px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .address-box i {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        /* --- MENU SECTION --- */
+        .menu-section {
+            padding: 5rem 10%;
+            background-color: var(--light);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .menu-category {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .menu-category:hover {
+            transform: translateY(-10px);
+        }
+
+        .menu-category h3 {
+            font-family: var(--font-heading);
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px dashed var(--secondary);
+            display: inline-block;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 0.5rem;
+        }
+
+        .item-name {
+            font-weight: 600;
+        }
+
+        .item-price {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .item-desc {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: -10px;
+            margin-bottom: 10px;
+        }
+
+        /* --- GALLERY --- */
+        .gallery-section {
+            padding: 5rem 5%;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .gallery-img {
+            height: 300px;
+            width: 100%;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: transform 0.4s;
+            cursor: pointer;
+        }
+
+        .gallery-img:hover {
+            transform: scale(1.03);
+            z-index: 2;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 5%;
+            text-align: center;
+        }
+
+        .social-icons {
+            margin: 1.5rem 0;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: var(--secondary);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .nav-links { display: none; } /* Simple hide for mobile demo */
+            .menu-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="logo">Kake Di Haveli</div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#menu">Menu</a>
+            <a href="#gallery">Gallery</a>
+        </div>
+        <a href="#menu" class="btn-order">Order Now</a>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <h1>Kake Di Haveli</h1>
+        <p>Experience the royal taste of Himachal & North Indian Cuisine in a traditional Haveli setting.</p>
+        <a href="#menu" class="hero-btn">View Menu</a>
+    </section>
+
+    <!-- ABOUT & ADDRESS -->
+    <section class="about-section reveal" id="about">
+        <h2 class="section-title">Welcome to Our Haveli</h2>
+        <p>Where every dish tells a story of tradition, spice, and love.</p>
+        
+        <div class="address-box">
+            <i class="fas fa-map-marker-alt"></i>
+            <h3>Visit Us</h3>
+            <p>Q93C+W9C, Jalari, Dangri,<br>Himachal Pradesh 177042</p>
+            <br>
+            <p><i class="fas fa-phone-alt"></i> +91 98765 43210</p>
+        </div>
+    </section>
+
+    <!-- MENU SECTION -->
+    <section class="menu-section reveal" id="menu">
+        <div style="text-align: center;">
+            <h2 class="section-title">Our Menu</h2>
+            <p>Authentic flavors made with love.</p>
+        </div>
+
+        <div class="menu-grid">
+            <!-- Starters -->
+            <div class="menu-category">
+                <h3>Starters</h3>
+                <div class="menu-item">
+                    <div>
+                        <div class="item-name">Paneer Tikka</div>
+                        <div class="item-desc">Marinated cottage cheese grilled in tandoor.</div>
+                    </div>
+                    <div class="item-price">₹250</div>
+                </div>
+                <div class="menu-item">
+                    <div>
+                        <div class="item-name">Hara Bhara Kabab</div>
+                        <div class="item-desc">Spinach and potato patties.</div>
+                    </div>
+                    <div class="item-price">₹220</div>
+                </div>
+                <div class="menu-item">
+                    <div>
+                        <div class="item-name">Chicken Seekh Kabab</div>
+                        <div class="item-desc">Minced meat skewers with spices.</div>
+                    </div>
+                    <div class="item-price">₹300</div>
+                </div>
+            </div>
+
+            <!-- Main Course -->
+            <div class="menu-category">
+                <h3>Main Course</h3>
+                <div class="menu-item">
+                    <div>
+                        <div class="item-name">Butter Chicken</div>
+                        <div class="item-desc">Creamy tomato gravy with tender chicken.</div>
+                    </div>
+                    <div class="item-price">₹450</div>
+                </div>
+                <div class="menu-item">
+                    <div>
+                        <div class="item-name">Dal Makhani</div>
+                        <div class="item-desc">Black lentils slow-cooked in cream.</div>
+                    </div>
+                    <div class="item-price">₹280</div>
+                </div>
+                <div class="menu-item">
+                    <div>
+                        <div class="item-name">Sarson Ka Saag</div>
+                        <div class="item-desc">Traditional mustard greens with makki di roti.</div>
+                    </div>
+                    <div class="item-price">₹300</div>
+                </div>
+            </div>
+
+            <!-- Breads & Rice -->
+            <div class="menu-category">
+                <h3>Breads & Rice</h3>
+                <div class="menu-item">
+                    <div>
+                        <div class="item-name">Garlic Naan</div>
+                        <div class="item-desc">Soft bread with garlic butter.</div>
+                    </div>
+                    <div class="item-price">₹60</div>
+                </div>
+                <div class="menu-item">
+                    <div>
+                        <div class="item-name">Jeera Rice</div>
+                        <div class="item-desc">Basmati rice with cumin seeds.</div>
+                    </div>
+                    <div class="item-price">₹150</div>
+                </div>
+                <div class="menu-item">
+                    <div>
+                        <div class="item-name">Mutton Biryani</div>
+                        <div class="item-desc">Spiced basmati rice with mutton.</div>
+                    </div>
+                    <div class="item-price">₹400</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section class="gallery-section reveal" id="gallery">
+        <h2 class="section-title" style="text-align: center;">The Haveli Experience</h2>
+        <div class="gallery-grid">
+            <!-- Using Unsplash Images for Placeholders -->
+            <img src="https://images.unsplash.com/photo-1585937421612-70a008356f36?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Indian Food" class="gallery-img">
+            <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Curry" class="gallery-img">
+            <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Restaurant Interior" class="gallery-img">
+            <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Spices" class="gallery-img">
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="logo" style="color: white; border-color: white; display: inline-block; margin-bottom: 1rem;">Kake Di Haveli</div>
+        <p>Authentic North Indian & Himachali Cuisine</p>
+        
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+
+        <p>&copy; 2023 Kake Di Haveli. All Rights Reserved.</p>
+        <p style="font-size: 0.8rem; color: #888;">Q93C+W9C, Jalari, Dangri, Himachal Pradesh 177042</p>
+    </footer>
+
+    <!-- JAVASCRIPT FOR ANIMATIONS -->
+    <script>
+        // Scroll Reveal Animation
+        window.addEventListener('scroll', reveal);
+
+        function reveal() {
+            var reveals = document.querySelectorAll('.reveal');
+
+            for (var i = 0; i < reveals.length; i++) {
+                var windowheight = window.innerHeight;
+                var revealtop = reveals[i].getBoundingClientRect().top;
+                var revealpoint = 150;
+
+                if (revealtop < windowheight - revealpoint) {
+                    reveals[i].classList.add('active');
+                } else {
+                    reveals[i].classList.remove('active');
+                }
+            }
+        }
+        
+        // Trigger once on load
+        reveal();
+    </script>
+
+</body>
+</html>
